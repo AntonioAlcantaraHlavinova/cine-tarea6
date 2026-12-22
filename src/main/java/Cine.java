@@ -30,4 +30,13 @@ public class Cine {
         }
         return resultado;
     }
+    public Entrada venderEntrada(String titulo, double precio) {
+        for (Pelicula p : peliculas) {
+            if (p.getTitulo().equalsIgnoreCase(titulo)) {
+                return new Entrada(p, precio);
+            }
+        }
+        return null;
+    }
+
 }
