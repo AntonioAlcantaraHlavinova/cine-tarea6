@@ -12,12 +12,12 @@ public class Cine {
         return peliculas;
     }
 
-
     public void agregarPelicula(Pelicula pelicula) {
         if (pelicula != null) {
             peliculas.add(pelicula);
         }
     }
+
     public List<Pelicula> buscarPorDirector(String director) {
         List<Pelicula> resultado = new ArrayList<>();
         if (director == null) {
@@ -30,21 +30,23 @@ public class Cine {
         }
         return resultado;
     }
-    public List<Pelicula> listarPorAnio(int anio) {
 
-        List<Pelicula> resultado = new ArrayList<>();
-
+    public Entrada venderEntrada(String titulo, double precio) {
         for (Pelicula p : peliculas) {
-
-            if (p.getAnio() == anio) {
-
-                resultado.add(p);
-
+            if (p.getTitulo().equalsIgnoreCase(titulo)) {
+                return new Entrada(p, precio);
             }
-
         }
+        return null;
+    }
 
+    public List<Pelicula> listarPorAnio(int anio) {
+        List<Pelicula> resultado = new ArrayList<>();
+        for (Pelicula p : peliculas) {
+            if (p.getAnio() == anio) {
+                resultado.add(p);
+            }
+        }
         return resultado;
-
     }
 }
