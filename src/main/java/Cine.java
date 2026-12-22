@@ -30,4 +30,21 @@ public class Cine {
         }
         return resultado;
     }
+    public List<Pelicula> listarPorAnio(int anio) {
+
+        List<Pelicula> resultado = new ArrayList<>();
+
+        for (Pelicula p : peliculas) {
+
+            if (p.getAnio() == anio) {
+
+                resultado.add(p);
+
+            }
+
+        }
+
+        return resultado;
+
+    }
 }
