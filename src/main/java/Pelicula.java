@@ -22,7 +22,10 @@ public class Pelicula {
     }
 
     @Override
+
     public String toString() {
-        return titulo + " (" + anio + ") - Dir.: " + director;
+
+        return titulo + " (" + anio + "), dirigida por " + director;
+
     }
 }
